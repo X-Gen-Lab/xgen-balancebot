@@ -21,6 +21,7 @@ BalanceBot-X 的硬件目标不是单一两轮平衡车，而是一个可演进�
 - [V1 硬件架构](hardware-architecture.md)
 - [V1 模块契约](module-contracts.md)
 - [V1 canonical 控制板](v1-canonical-board.md)
+- [V1 工程文件结构](v1-engineering-files.md)
 - [V1 外设资源分配](v1-resource-allocation.md)
 - [电源树](power-tree.md)
 - [电源系统](power-system.md)

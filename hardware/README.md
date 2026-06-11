@@ -23,6 +23,7 @@ This directory tracks BalanceBot-X hardware planning and future design files.
 - [Test point layout sketch](../docs/zh-CN/hardware/test-point-layout-sketch.md)
 - [V1 physical realization](../docs/zh-CN/hardware/v1-physical-realization.md)
 - [V1 final acceptance](../docs/zh-CN/hardware/v1-final-acceptance.md)
+- [V1 engineering files](../docs/zh-CN/hardware/v1-engineering-files.md)
 - [PCB stackup and layout](../docs/zh-CN/hardware/pcb-stackup-and-layout.md)
 - [Assembly, harness and fixture](../docs/zh-CN/hardware/assembly-harness-and-fixture.md)
 - [PCB release package](../docs/zh-CN/hardware/pcb-release-package.md)

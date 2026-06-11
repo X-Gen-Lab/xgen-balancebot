@@ -40,6 +40,7 @@ nav:
       - V1 硬件架构: zh-CN/hardware/hardware-architecture.md
       - V1 模块契约: zh-CN/hardware/module-contracts.md
       - V1 canonical 控制板: zh-CN/hardware/v1-canonical-board.md
+      - V1 工程文件结构: zh-CN/hardware/v1-engineering-files.md
       - V1 外设资源分配: zh-CN/hardware/v1-resource-allocation.md
       - 电源树: zh-CN/hardware/power-tree.md
       - 电源系统: zh-CN/hardware/power-system.md
