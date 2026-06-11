@@ -9,9 +9,15 @@ BalanceBot-X V1 硬件目标是定义一块 canonical 机器人 MCU 控制板。
 - 两路有刷直流电机驱动。
 - 两路 AB 相编码器。
 - SPI IMU。
-- USB-C CDC、CAN FD、RS485、UART。
+- USB-C、CAN FD、RS485、UART。
 - 急停、低压、过流、过温、堵转、watchdog。
 - SWD、UART debug、测试点、工厂测试入口。
+
+## 先读页面
+
+- [V1 canonical 控制板](v1-canonical-board.md)
+- [V1 外设资源分配](v1-resource-allocation.md)
+- [电源树](power-tree.md)
 
 ## V1 延后能力
 

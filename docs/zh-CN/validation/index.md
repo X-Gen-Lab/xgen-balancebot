@@ -11,3 +11,11 @@ BalanceBot-X 从首版文档开始定义验证方法。
 - 安全验证：故障注入和受控停车。
 - 工厂验证：测试点、校准、日志导出。
 
+## 先读页面
+
+- [V0 Bring-up Plan](v0-bring-up-plan.md)
+- [Bring-up Checklist](bring-up-checklist.md)
+- [控制测试计划](control-test-plan.md)
+- [安全测试计划](safety-test-plan.md)
+- [工厂测试计划](factory-test-plan.md)
+
