@@ -1,0 +1,77 @@
+site_name: BalanceBot-X
+site_description: Modular robot MCU control platform for X-Gen-Lab.
+repo_name: X-Gen-Lab/xgen-balancebot
+repo_url: https://github.com/X-Gen-Lab/xgen-balancebot
+docs_dir: docs
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+
+nav:
+  - 首页: zh-CN/index.md
+  - 快速开始: zh-CN/getting-started.md
+  - 系统架构:
+      - zh-CN/architecture/index.md
+      - 系统总览: zh-CN/architecture/system-overview.md
+      - 软硬件边界: zh-CN/architecture/hardware-software-boundary.md
+      - MCU/Host/ROS2 边界: zh-CN/architecture/mcu-host-ros2-boundary.md
+  - 硬件设计:
+      - zh-CN/hardware/index.md
+      - V1 canonical 控制板: zh-CN/hardware/v1-canonical-board.md
+      - 电源系统: zh-CN/hardware/power-system.md
+      - 电机系统: zh-CN/hardware/motor-system.md
+      - IMU 与传感器: zh-CN/hardware/imu-and-sensors.md
+      - 通信接口: zh-CN/hardware/communication-interfaces.md
+      - 安全与保护: zh-CN/hardware/safety-and-protection.md
+      - 调试与工厂测试: zh-CN/hardware/debug-and-factory-test.md
+      - BOM 方向: zh-CN/hardware/bom-direction.md
+  - 固件设计:
+      - zh-CN/firmware/index.md
+      - Zephyr 应用: zh-CN/firmware/zephyr-apps.md
+      - 服务层: zh-CN/firmware/services.md
+      - 驱动层: zh-CN/firmware/drivers.md
+      - 中间件: zh-CN/firmware/middleware.md
+      - 配置模型: zh-CN/firmware/configuration.md
+  - 控制闭环:
+      - zh-CN/control/index.md
+      - 平衡闭环: zh-CN/control/balance-loop.md
+      - 电机控制: zh-CN/control/motor-control.md
+      - 编码器与里程计: zh-CN/control/encoder-odometry.md
+      - IMU 融合: zh-CN/control/imu-fusion.md
+      - 降级策略: zh-CN/control/fallback-strategy.md
+  - 安全设计:
+      - zh-CN/safety/index.md
+      - 安全状态机: zh-CN/safety/safety-state-machine.md
+      - 故障注入: zh-CN/safety/fault-injection.md
+  - Host Bridge:
+      - zh-CN/host/index.md
+      - xgen-link Bridge: zh-CN/host/xgen-link-bridge.md
+      - Linux Host 角色: zh-CN/host/linux-host-role.md
+      - 诊断: zh-CN/host/diagnostics.md
+  - ROS2 边界:
+      - zh-CN/ros2/index.md
+      - 接口模型: zh-CN/ros2/interface-model.md
+      - 集成计划: zh-CN/ros2/integration-plan.md
+  - 验证计划:
+      - zh-CN/validation/index.md
+      - Bring-up Checklist: zh-CN/validation/bring-up-checklist.md
+      - 控制测试计划: zh-CN/validation/control-test-plan.md
+      - 安全测试计划: zh-CN/validation/safety-test-plan.md
+      - 工厂测试计划: zh-CN/validation/factory-test-plan.md
+  - 架构决策:
+      - BalanceBot-X Scope: zh-CN/decisions/0001-balancebot-x-scope.md
+  - English:
+      - Home: en/index.md
+      - Translation Status: en/translation-status.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+
