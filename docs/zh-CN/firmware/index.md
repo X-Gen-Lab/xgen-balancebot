@@ -21,3 +21,8 @@ Zephyr + board support
 
 通用 Zephyr 平台能力应沉淀到 `xgen-zephyr-platform`。本仓库只保留 BalanceBot-X 应用集成相关内容。
 
+## 先读入口
+
+- `firmware/app/balance_app`
+- `firmware/app/shell_app`
+- `firmware/app/factory_test_app`
