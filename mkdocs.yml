@@ -1,5 +1,6 @@
 site_name: BalanceBot-X
 site_description: Modular robot MCU control platform for X-Gen-Lab.
+site_url: https://x-gen-lab.github.io/xgen-balancebot/
 repo_name: X-Gen-Lab/xgen-balancebot
 repo_url: https://github.com/X-Gen-Lab/xgen-balancebot
 docs_dir: docs
@@ -62,6 +63,7 @@ nav:
       - 集成计划: zh-CN/ros2/integration-plan.md
   - 验证计划:
       - 总览: zh-CN/validation/index.md
+      - M1 验收清单: zh-CN/validation/m1-acceptance.md
       - V0 Bring-up Plan: zh-CN/validation/v0-bring-up-plan.md
       - Bring-up Checklist: zh-CN/validation/bring-up-checklist.md
       - 控制测试计划: zh-CN/validation/control-test-plan.md
@@ -78,4 +80,3 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
-

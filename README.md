@@ -1,5 +1,8 @@
 # BalanceBot-X
 
+[![Docs](https://github.com/X-Gen-Lab/xgen-balancebot/actions/workflows/docs.yml/badge.svg)](https://github.com/X-Gen-Lab/xgen-balancebot/actions/workflows/docs.yml)
+[![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://x-gen-lab.github.io/xgen-balancebot/)
+
 BalanceBot-X is the modular robot MCU control platform for X-Gen-Lab.
 
 `xgen-balancebot` is not only a two-wheel self-balancing robot repository. The self-balancing robot is the first validation scenario; the long-term goal is a reusable robot control board and system integration target that connects MCU firmware, power, sensing, motor control, safety, Linux host bridging, and ROS2.
@@ -52,6 +55,8 @@ mkdocs serve
 mkdocs build
 ```
 
+Published documentation: https://x-gen-lab.github.io/xgen-balancebot/
+
 Chinese documentation is the current source of truth. English pages are placeholders until translation catches up.
 
 ## Repository Layout
@@ -61,7 +66,7 @@ docs/      MkDocs documentation
 firmware/  Zephyr-oriented firmware application and module skeleton
 hardware/  Control board architecture, versions, interfaces, and production test notes
 host/      Linux host bridge boundary
+protocol/  Machine-readable BalanceBot-X message contract
 ros2/      ROS2 interface boundary
 tools/     Project tooling entry points
 ```
-

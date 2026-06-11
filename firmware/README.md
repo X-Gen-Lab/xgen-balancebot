@@ -25,3 +25,6 @@ Each app is its own Zephyr application boundary:
 - `app/shell_app` for debug and parameter access.
 - `app/factory_test_app` for bring-up and production-test flow.
 
+## Build Plan
+
+See `BUILD.md` for the current skeleton validation command and the future Zephyr `west build` shape once the canonical board target exists.

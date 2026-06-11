@@ -13,9 +13,9 @@ BalanceBot-X 从首版文档开始定义验证方法。
 
 ## 先读页面
 
+- [M1 验收清单](m1-acceptance.md)
 - [V0 Bring-up Plan](v0-bring-up-plan.md)
 - [Bring-up Checklist](bring-up-checklist.md)
 - [控制测试计划](control-test-plan.md)
 - [安全测试计划](safety-test-plan.md)
 - [工厂测试计划](factory-test-plan.md)
-

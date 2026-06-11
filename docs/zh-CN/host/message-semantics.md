@@ -2,6 +2,8 @@
 
 BalanceBot-X 复用 `xgen-link` 做传输和可靠性，本页只定义业务语义。
 
+机器可读契约位于 `protocol/balancebot_messages.json`。本文档用于解释语义，字段、单位、方向和安全级别以该 JSON 文件为准。
+
 ## 基本原则
 
 - Host 发命令，MCU 最终裁决。
@@ -27,9 +29,15 @@ BalanceBot-X 复用 `xgen-link` 做传输和可靠性，本页只定义业务语
 | fault state | MCU -> Host | 当前故障、原因、等级 | 高 |
 | diagnostic summary | MCU -> Host | 关键状态摘要和复位原因 | 低 |
 
+## 契约约束
+
+- 每条消息必须有稳定的 `id`、`name`、`direction`、`safety_level` 和字段列表。
+- 字段必须声明类型；涉及物理量时必须声明单位。
+- 周期性遥测必须声明目标频率，事件类消息必须声明触发条件。
+- Host 命令只表达意图，MCU 安全状态机可以拒绝、限幅或忽略。
+
 ## 约束
 
 - `velocity command` 在 fault 状态下可被忽略或限幅。
 - `clear fault` 只允许在故障条件消失且人工确认后生效。
 - `factory test command` 只能切入测试态，不应自动恢复平衡控制。
-

@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "project": "BalanceBot-X",
+  "transport": "xgen-link",
+  "description": "Robot-domain message semantics for BalanceBot-X. Transport framing, CRC, routing, retransmission, and fragmentation belong to xgen-link.",
+  "directions": [
+    "mcu_to_host",
+    "host_to_mcu"
+  ],
+  "safety_levels": [
+    "low",
+    "medium",
+    "high",
+    "critical"
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "name": "heartbeat",
+      "direction": "mcu_to_host",
+      "category": "system",
+      "safety_level": "low",
+      "rate_hz": 1,
+      "description": "MCU online status, firmware identity, and lifecycle state.",
+      "fields": [
+        {"name": "uptime_ms", "type": "uint32", "unit": "ms", "description": "Milliseconds since boot."},
+        {"name": "firmware_version", "type": "string", "description": "Firmware semantic version or git descriptor."},
+        {"name": "state", "type": "enum", "values": ["boot", "ready", "active", "degraded", "fault", "factory_test"], "description": "Current high-level MCU state."},
+        {"name": "fault_active", "type": "bool", "description": "True when any latched or active fault blocks normal control."}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "enable",
+      "direction": "host_to_mcu",
+      "category": "control",
+      "safety_level": "high",
+      "description": "Request transition from ready to active control.",
+      "fields": [
+        {"name": "request_id", "type": "uint32", "description": "Host-generated id for command correlation."},
+        {"name": "control_mode", "type": "enum", "values": ["balance", "open_loop_test", "safe_idle"], "description": "Requested operating mode."}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "disable",
+      "direction": "host_to_mcu",
+      "category": "control",
+      "safety_level": "high",
+      "description": "Request controlled exit from active control.",
+      "fields": [
+        {"name": "request_id", "type": "uint32", "description": "Host-generated id for command correlation."},
+        {"name": "reason", "type": "enum", "values": ["operator", "host_shutdown", "test_complete", "unknown"], "description": "Disable reason."}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "velocity_command",
+      "direction": "host_to_mcu",
+      "category": "control",
+      "safety_level": "medium",
+      "timeout_ms": 250,
+      "description": "Host motion intent. MCU may reject, limit, or ignore it according to safety state.",
+      "fields": [
+        {"name": "linear_mps", "type": "float32", "unit": "m/s", "description": "Requested forward velocity."},
+        {"name": "yaw_rate_radps", "type": "float32", "unit": "rad/s", "description": "Requested yaw rate."},
+        {"name": "sequence", "type": "uint16", "description": "Monotonic command sequence."}
+      ]
+    },
+    {
+      "id": 5,
+      "name": "balance_mode",
+      "direction": "host_to_mcu",
+      "category": "control",
+      "safety_level": "medium",
+      "description": "Select balance controller behavior within MCU-approved modes.",
+      "fields": [
+        {"name": "mode", "type": "enum", "values": ["stand", "velocity", "diagnostic"], "description": "Requested balance mode."},
+        {"name": "profile", "type": "enum", "values": ["default", "conservative", "test"], "description": "Controller profile."}
+      ]
+    },
+    {
+      "id": 6,
+      "name": "clear_fault",
+      "direction": "host_to_mcu",
+      "category": "safety",
+      "safety_level": "critical",
+      "description": "Request clearing latched faults after the physical fault condition is gone.",
+      "fields": [
+        {"name": "request_id", "type": "uint32", "description": "Host-generated id for command correlation."},
+        {"name": "operator_confirmed", "type": "bool", "description": "True when a human or approved test flow confirmed recovery."}
+      ]
+    },
+    {
+      "id": 7,
+      "name": "factory_test_command",
+      "direction": "host_to_mcu",
+      "category": "factory_test",
+      "safety_level": "medium",
+      "description": "Request a bounded factory-test operation that cannot bypass the safety state machine.",
+      "fields": [
+        {"name": "test_id", "type": "enum", "values": ["io_scan", "imu_read", "encoder_read", "motor_low_power", "battery_read", "log_export"], "description": "Factory test operation."},
+        {"name": "duration_ms", "type": "uint32", "unit": "ms", "description": "Requested maximum test duration."}
+      ]
+    },
+    {
+      "id": 16,
+      "name": "imu_telemetry",
+      "direction": "mcu_to_host",
+      "category": "telemetry",
+      "safety_level": "medium",
+      "rate_hz": 100,
+      "description": "IMU attitude and raw motion validity summary.",
+      "fields": [
+        {"name": "timestamp_us", "type": "uint64", "unit": "us", "description": "MCU sample timestamp."},
+        {"name": "roll_rad", "type": "float32", "unit": "rad", "description": "Estimated roll angle."},
+        {"name": "pitch_rad", "type": "float32", "unit": "rad", "description": "Estimated pitch angle."},
+        {"name": "gyro_y_radps", "type": "float32", "unit": "rad/s", "description": "Pitch-axis angular velocity for balance control."},
+        {"name": "valid", "type": "bool", "description": "False when sample is stale, saturated, or failed validation."}
+      ]
+    },
+    {
+      "id": 17,
+      "name": "encoder_telemetry",
+      "direction": "mcu_to_host",
+      "category": "telemetry",
+      "safety_level": "medium",
+      "rate_hz": 50,
+      "description": "Wheel encoder counts and estimated wheel velocities.",
+      "fields": [
+        {"name": "timestamp_us", "type": "uint64", "unit": "us", "description": "MCU sample timestamp."},
+        {"name": "left_count", "type": "int32", "unit": "tick", "description": "Left encoder accumulated count."},
+        {"name": "right_count", "type": "int32", "unit": "tick", "description": "Right encoder accumulated count."},
+        {"name": "left_radps", "type": "float32", "unit": "rad/s", "description": "Left wheel angular velocity."},
+        {"name": "right_radps", "type": "float32", "unit": "rad/s", "description": "Right wheel angular velocity."}
+      ]
+    },
+    {
+      "id": 18,
+      "name": "battery_state",
+      "direction": "mcu_to_host",
+      "category": "telemetry",
+      "safety_level": "medium",
+      "rate_hz": 10,
+      "description": "Battery voltage, current, temperature, and power health.",
+      "fields": [
+        {"name": "voltage_v", "type": "float32", "unit": "V", "description": "Battery input voltage."},
+        {"name": "current_a", "type": "float32", "unit": "A", "description": "Battery or motor bus current."},
+        {"name": "temperature_c", "type": "float32", "unit": "degC", "description": "Board or battery temperature."},
+        {"name": "low_voltage", "type": "bool", "description": "True when voltage is below warning or shutdown threshold."}
+      ]
+    },
+    {
+      "id": 19,
+      "name": "motor_state",
+      "direction": "mcu_to_host",
+      "category": "telemetry",
+      "safety_level": "high",
+      "rate_hz": 50,
+      "description": "Motor output state after MCU-side limiting and safety decisions.",
+      "fields": [
+        {"name": "left_pwm", "type": "float32", "unit": "ratio", "description": "Left motor command after limiting, -1.0 to 1.0."},
+        {"name": "right_pwm", "type": "float32", "unit": "ratio", "description": "Right motor command after limiting, -1.0 to 1.0."},
+        {"name": "enabled", "type": "bool", "description": "True when motor driver outputs are enabled."},
+        {"name": "limited", "type": "bool", "description": "True when output is limited by safety or power rules."}
+      ]
+    },
+    {
+      "id": 20,
+      "name": "fault_state",
+      "direction": "mcu_to_host",
+      "category": "safety",
+      "safety_level": "critical",
+      "rate_hz": 10,
+      "description": "Current and latched fault summary.",
+      "fields": [
+        {"name": "fault_code", "type": "enum", "values": ["none", "estop", "low_voltage", "over_current", "over_temperature", "stall", "imu_invalid", "comm_timeout", "watchdog_reset"], "description": "Highest-priority active fault."},
+        {"name": "latched", "type": "bool", "description": "True when manual clear is required."},
+        {"name": "safe_stop_active", "type": "bool", "description": "True when safe-stop output policy is active."},
+        {"name": "detail", "type": "uint32", "description": "Fault-specific diagnostic detail."}
+      ]
+    },
+    {
+      "id": 21,
+      "name": "diagnostic_summary",
+      "direction": "mcu_to_host",
+      "category": "diagnostic",
+      "safety_level": "low",
+      "rate_hz": 1,
+      "description": "Compact status snapshot for tools and logs.",
+      "fields": [
+        {"name": "reset_reason", "type": "enum", "values": ["power_on", "software", "watchdog", "brownout", "unknown"], "description": "Last reset reason."},
+        {"name": "loop_jitter_us", "type": "uint32", "unit": "us", "description": "Recent worst control-loop jitter."},
+        {"name": "log_watermark_percent", "type": "uint8", "unit": "%", "description": "Approximate log storage usage."}
+      ]
+    }
+  ]
+}
