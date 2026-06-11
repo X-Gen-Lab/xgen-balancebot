@@ -2,6 +2,10 @@
 
 This directory will hold connector and signal notes for BalanceBot-X hardware.
 
+## Current Contracts
+
+- [V1 interface matrix](interface-matrix.md)
+
 ## First Interface Groups
 
 - Motor.
@@ -14,4 +18,3 @@ This directory will hold connector and signal notes for BalanceBot-X hardware.
 - UART.
 - SWD.
 - Factory test points.
-

@@ -22,7 +22,38 @@ V1 先采用两路有刷直流电机，配合 AB 相编码器完成平衡车验�
 
 V1 文档保留 BOM 方向，不在首版锁死唯一器件。
 
+## 信号契约
+
+| 信号 | 方向 | 说明 |
+| --- | --- | --- |
+| PWM_L / PWM_R | MCU -> driver | 电机占空比控制，受 safety gate 限制 |
+| DIR_L / DIR_R | MCU -> driver | 电机方向控制 |
+| EN_L / EN_R | MCU -> driver | 电机驱动使能，fault 默认关闭 |
+| FAULT_L / FAULT_R | driver -> MCU | 驱动故障输入，进入 safety service |
+| MOTOR_L+/- / MOTOR_R+/- | driver -> motor | 功率输出，必须考虑浪涌和接线防护 |
+| IMOT / IBUS | sensor -> MCU | 电机或总线电流采样，用于过流/堵转判断 |
+
+## 设计约束
+
+- 电机使能关闭优先级高于正常 PWM 更新。
+- 低功率点动必须能在 factory_test_app 中独立验证。
+- 编码器方向必须和电机方向在 bring-up 中成对校验。
+- 电机驱动功率回路、采样回路和 MCU 地参考需要明确回流路径。
+- V1 不实现完整无刷 FOC，只预留后续平台扩展边界。
+
+## 评审要点
+
+- 电机驱动是否具备可控 EN 或等效关闭路径。
+- 过流、堵转和驱动故障是否能被 MCU 观测。
+- PWM/方向/使能是否与高优先级 Timer/GPIO 资源匹配。
+- 电机输出接口是否考虑 ESD、浪涌、反接和机械防呆。
+
+## Done When
+
+- 两路电机可以低占空比点动并被急停关闭。
+- 电流或故障信号可以触发安全状态机。
+- 电机控制链路可映射到固件 motor service 和 safety gate。
+
 ## 延后内容
 
 无刷电机、DRV8305/DRV8313、三相电流采样、FOC、霍尔传感器支持放到 V2/V3。
-

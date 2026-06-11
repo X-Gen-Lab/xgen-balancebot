@@ -23,6 +23,8 @@ nav:
       - MCU/Host/ROS2 边界: zh-CN/architecture/mcu-host-ros2-boundary.md
   - 硬件设计:
       - 总览: zh-CN/hardware/index.md
+      - V1 硬件架构: zh-CN/hardware/hardware-architecture.md
+      - V1 模块契约: zh-CN/hardware/module-contracts.md
       - V1 canonical 控制板: zh-CN/hardware/v1-canonical-board.md
       - V1 外设资源分配: zh-CN/hardware/v1-resource-allocation.md
       - 电源树: zh-CN/hardware/power-tree.md

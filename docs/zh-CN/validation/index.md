@@ -19,3 +19,9 @@ BalanceBot-X 从首版文档开始定义验证方法。
 - [控制测试计划](control-test-plan.md)
 - [安全测试计划](safety-test-plan.md)
 - [工厂测试计划](factory-test-plan.md)
+
+## 当前优先级
+
+1. 先把 V0 bring-up 跑通，确认电源、MCU、IMU、编码器、电机、安全和 host。
+2. 再用故障注入验证 safety state machine。
+3. 最后把测试结果回填到 V1 评审和工厂测试计划里。
