@@ -7,7 +7,7 @@ V1 is the STM32H743/H750 functional BalanceBot-X control board.
 | Path | Purpose |
 | --- | --- |
 | `board-contract.md` | Board-level frozen scope and reference contracts |
-| `schematic/` | Future schematic source, sheet plan, net naming, and review records |
+| `schematic/` | Future schematic source, sheet plan, net naming, signal inventory, net draft, and review records |
 | `pcb/` | Future PCB source and layout constraints |
 | `bom/` | Critical parts and future BOM exports |
 | `release/` | Manufacturing release manifest and future release package |

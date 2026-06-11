@@ -45,3 +45,12 @@ This file is the engineering entry point for the V1 canonical board. It keeps th
 ## Engineering Rule
 
 If a schematic, PCB, BOM, or release file conflicts with the docs above, the conflict must be resolved before layout or manufacturing release. Do not silently let generated artifacts drift from the board contract.
+
+## Schematic Readiness
+
+Before drawing the first schematic source file, confirm:
+
+- `schematic/page-plan.md` matches the intended sheet split.
+- `schematic/net-naming.md` is used for all safety, power, motor, sensor, communication, and test nets.
+- `schematic/signal-inventory.md` contains every first-pass cross-sheet signal.
+- `schematic/sheet-net-draft.md` describes which sheet owns, imports, and exports each critical net group.

@@ -26,6 +26,8 @@ This plan defines the first schematic sheet structure for the V1 canonical board
 - Power sense nets must be traceable from source, through filtering, to MCU ADC.
 - External connector sheets must show protection and test access.
 - Test points should reference the same net names used in `net-naming.md`.
+- Sheet-level owned/imported/exported nets are drafted in `sheet-net-draft.md`.
+- The canonical first-pass net list is tracked in `signal-inventory.md`.
 
 ## Review Output
 

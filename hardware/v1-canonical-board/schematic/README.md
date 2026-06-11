@@ -8,6 +8,8 @@ This directory will hold V1 schematic source files and schematic-facing review n
 | --- | --- |
 | `page-plan.md` | Schematic sheet structure and block ownership |
 | `net-naming.md` | Net naming rules used by schematic, PCB, firmware, and test |
+| `signal-inventory.md` | First-pass signal list shared by schematic, firmware, and factory test |
+| `sheet-net-draft.md` | Per-sheet owned/imported/exported net draft |
 | `review-record-template.md` | Review output template for schematic sign-off |
 | `*.kicad_sch` or equivalent | Future schematic source files |
 

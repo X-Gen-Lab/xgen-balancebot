@@ -12,6 +12,8 @@ hardware/v1-canonical-board/
 │   ├── README.md
 │   ├── page-plan.md
 │   ├── net-naming.md
+│   ├── signal-inventory.md
+│   ├── sheet-net-draft.md
 │   └── review-record-template.md
 ├── pcb/
 │   ├── README.md
@@ -31,6 +33,8 @@ hardware/v1-canonical-board/
 | `board-contract.md` | 板级冻结范围、未冻结范围和权威文档引用 |
 | `schematic/page-plan.md` | 原理图页表和每页评审重点 |
 | `schematic/net-naming.md` | 网络命名规则，连接原理图、PCB、固件和工厂测试 |
+| `schematic/signal-inventory.md` | V1 第一版信号清单，连接接口矩阵、原理图、固件和测试 |
+| `schematic/sheet-net-draft.md` | 每张原理图页的 owned / imported / exported 网络草案 |
 | `schematic/review-record-template.md` | 原理图评审记录模板 |
 | `pcb/layout-constraints.md` | PCB 版图局部约束和 layout gate |
 | `bom/critical-parts.md` | 关键器件类别、替代规则和 release 要求 |
@@ -41,10 +45,12 @@ hardware/v1-canonical-board/
 1. 先确认 `board-contract.md` 没有和文档站冲突。
 2. 按 `schematic/page-plan.md` 拆分原理图页。
 3. 按 `schematic/net-naming.md` 命名安全、电源、运动、通信和测试网络。
-4. 用 `schematic/review-record-template.md` 记录原理图评审结论。
-5. 用 `pcb/layout-constraints.md` 指导 PCB 初版布局。
-6. 用 `bom/critical-parts.md` 逐项确认关键器件。
-7. 用 `release/release-manifest.md` 收敛制造、装配和测试交付物。
+4. 用 `schematic/signal-inventory.md` 建立第一版信号清单。
+5. 用 `schematic/sheet-net-draft.md` 确认跨页连接。
+6. 用 `schematic/review-record-template.md` 记录原理图评审结论。
+7. 用 `pcb/layout-constraints.md` 指导 PCB 初版布局。
+8. 用 `bom/critical-parts.md` 逐项确认关键器件。
+9. 用 `release/release-manifest.md` 收敛制造、装配和测试交付物。
 
 ## 与文档站关系
 
@@ -57,7 +63,7 @@ hardware/v1-canonical-board/
 | 区域 | 状态 |
 | --- | --- |
 | board contract | 已建立 |
-| schematic source | 待创建 |
+| schematic source | 待创建，页表、命名规则和网络草案已建立 |
 | PCB source | 待创建 |
 | BOM export | 待创建 |
 | release package | 待填充 |
