@@ -19,10 +19,20 @@ nav:
   - 系统架构:
       - 总览: zh-CN/architecture/index.md
       - 系统总览: zh-CN/architecture/system-overview.md
-      - 软硬件边界: zh-CN/architecture/hardware-software-boundary.md
+      - 硬件软件边界: zh-CN/architecture/hardware-software-boundary.md
       - MCU/Host/ROS2 边界: zh-CN/architecture/mcu-host-ros2-boundary.md
   - 硬件设计:
       - 总览: zh-CN/hardware/index.md
+      - 硬件完整实现路径: zh-CN/hardware/implementation-path.md
+      - 原理图前评审包: zh-CN/hardware/schematic-pre-review-package.md
+      - V1 pin 候选映射: zh-CN/hardware/v1-pin-candidate-map.md
+      - 测试点布局草图: zh-CN/hardware/test-point-layout-sketch.md
+      - V1 物理实现: zh-CN/hardware/v1-physical-realization.md
+      - V1 最终验收: zh-CN/hardware/v1-final-acceptance.md
+      - PCB 层叠与布局: zh-CN/hardware/pcb-stackup-and-layout.md
+      - 装配、线束与工装: zh-CN/hardware/assembly-harness-and-fixture.md
+      - PCB Release Package: zh-CN/hardware/pcb-release-package.md
+      - PCB Release Checklist: zh-CN/hardware/pcb-release-checklist.md
       - V1 硬件架构: zh-CN/hardware/hardware-architecture.md
       - V1 模块契约: zh-CN/hardware/module-contracts.md
       - V1 canonical 控制板: zh-CN/hardware/v1-canonical-board.md
