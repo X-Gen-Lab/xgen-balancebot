@@ -23,6 +23,7 @@ Zephyr + board support
 
 ## 先读入口
 
+- [Zephyr 应用模型](app-model.md)
 - `firmware/app/balance_app`
 - `firmware/app/shell_app`
 - `firmware/app/factory_test_app`

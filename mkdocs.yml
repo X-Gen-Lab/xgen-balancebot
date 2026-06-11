@@ -37,6 +37,7 @@ nav:
       - BOM 方向: zh-CN/hardware/bom-direction.md
   - 固件设计:
       - 总览: zh-CN/firmware/index.md
+      - Zephyr 应用模型: zh-CN/firmware/app-model.md
       - Zephyr 应用: zh-CN/firmware/zephyr-apps.md
       - 服务层: zh-CN/firmware/services.md
       - 驱动层: zh-CN/firmware/drivers.md
