@@ -2,6 +2,8 @@
 
 这份文档把 V1 canonical 控制板推进到可以开原理图评审的状态。它不冻结最终 pinout，但会冻结功能合同、电气意图、测试入口、主要风险和评审判定标准。
 
+逐项签核使用 [原理图评审清单](schematic-review-checklist.md)。本页定义评审包边界，checklist 页定义进入 PCB layout 前的阻塞项。
+
 ## 评审目标
 
 - 确认 V1 控制板能支撑两轮平衡闭环。

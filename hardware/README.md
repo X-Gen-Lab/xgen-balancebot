@@ -15,8 +15,11 @@ This directory tracks BalanceBot-X hardware planning and future design files.
 
 - [Hardware realization path](../docs/zh-CN/hardware/implementation-path.md)
 - [Schematic pre-review package](../docs/zh-CN/hardware/schematic-pre-review-package.md)
+- [V1 component selection baseline](../docs/zh-CN/hardware/component-selection-baseline.md)
+- [Schematic review checklist](../docs/zh-CN/hardware/schematic-review-checklist.md)
 - [V1 pin candidate map](../docs/zh-CN/hardware/v1-pin-candidate-map.md)
 - [V1 interface matrix](../docs/zh-CN/hardware/interface-matrix.md)
+- [Safety threshold and timing budget](../docs/zh-CN/hardware/safety-threshold-budget.md)
 - [Test point layout sketch](../docs/zh-CN/hardware/test-point-layout-sketch.md)
 - [V1 physical realization](../docs/zh-CN/hardware/v1-physical-realization.md)
 - [V1 final acceptance](../docs/zh-CN/hardware/v1-final-acceptance.md)
