@@ -7,6 +7,7 @@ BalanceBot-X 的硬件目标不是单一两轮平衡车，而是一个可演进�
 - [硬件完整实现路径](implementation-path.md)
 - [原理图前评审包](schematic-pre-review-package.md)
 - [V1 pin 候选映射](v1-pin-candidate-map.md)
+- [V1 接口矩阵](interface-matrix.md)
 - [测试点布局草图](test-point-layout-sketch.md)
 - [V1 物理实现](v1-physical-realization.md)
 - [V1 最终验收](v1-final-acceptance.md)
@@ -35,7 +36,7 @@ BalanceBot-X 的硬件目标不是单一两轮平衡车，而是一个可演进�
 2. 模块层：确认每个模块的输入、输出、固件依赖、测试点和失败模式。
 3. 接口层：确认电源、控制、通信和测试接口的信号意图。
 
-`hardware/interfaces/interface-matrix.md` 记录 V1 接口矩阵。它只冻结功能和电气意图，不冻结最终连接器型号、pinout 或 PCB 布局。
+`interface-matrix.md` 记录 V1 接口矩阵。它只冻结功能和电气意图，不冻结最终连接器型号、pinout 或 PCB 布局。
 
 ## V1 延后能力
 

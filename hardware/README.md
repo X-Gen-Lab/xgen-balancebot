@@ -16,6 +16,7 @@ This directory tracks BalanceBot-X hardware planning and future design files.
 - [Hardware realization path](../docs/zh-CN/hardware/implementation-path.md)
 - [Schematic pre-review package](../docs/zh-CN/hardware/schematic-pre-review-package.md)
 - [V1 pin candidate map](../docs/zh-CN/hardware/v1-pin-candidate-map.md)
+- [V1 interface matrix](../docs/zh-CN/hardware/interface-matrix.md)
 - [Test point layout sketch](../docs/zh-CN/hardware/test-point-layout-sketch.md)
 - [V1 physical realization](../docs/zh-CN/hardware/v1-physical-realization.md)
 - [V1 final acceptance](../docs/zh-CN/hardware/v1-final-acceptance.md)
@@ -23,7 +24,7 @@ This directory tracks BalanceBot-X hardware planning and future design files.
 - [Assembly, harness and fixture](../docs/zh-CN/hardware/assembly-harness-and-fixture.md)
 - [PCB release package](../docs/zh-CN/hardware/pcb-release-package.md)
 - [PCB release checklist](../docs/zh-CN/hardware/pcb-release-checklist.md)
-- [V1 interface matrix](interfaces/interface-matrix.md)
+- [V1 interface matrix](../docs/zh-CN/hardware/interface-matrix.md)
 
 ## V1 Hardware Scope
 

@@ -114,6 +114,6 @@ V1 canonical 控制板是 BalanceBot-X 的首个固定硬件载体。它不是�
 ## Done When
 
 - V1 模块契约可以映射到原理图每个功能块。
-- 关键接口都能在 `hardware/interfaces/interface-matrix.md` 中找到信号级契约。
+- 关键接口都能在 `interface-matrix.md` 中找到信号级契约。
 - 硬件评审能独立回答 M1 验收清单中的资源、电源、安全、host 边界和工厂测试问题。
 - canonical 板可以直接驱动后续 schematic、PCB 和 bring-up 任务分解。

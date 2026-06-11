@@ -26,6 +26,7 @@ nav:
       - 硬件完整实现路径: zh-CN/hardware/implementation-path.md
       - 原理图前评审包: zh-CN/hardware/schematic-pre-review-package.md
       - V1 pin 候选映射: zh-CN/hardware/v1-pin-candidate-map.md
+      - V1 接口矩阵: zh-CN/hardware/interface-matrix.md
       - 测试点布局草图: zh-CN/hardware/test-point-layout-sketch.md
       - V1 物理实现: zh-CN/hardware/v1-physical-realization.md
       - V1 最终验收: zh-CN/hardware/v1-final-acceptance.md
